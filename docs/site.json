@@ -1,0 +1,45 @@
+{
+ "repo": "arai-sarai-data/senkyo-mae",
+ "title": "選挙の前だけ増える、国の契約",
+ "title_en": "Government Contracts That Swell Before Elections",
+ "short": "選挙の前だけ増える、国の契約",
+ "short_en": "Government Contracts That Swell Before Elections",
+ "tagline": "国政選挙の投票日前90日間に、各府省が決めた契約（落札）は、選挙のない年の同じ時期と比べて増えていたのか。調達ポータルの全落札実績で測りました。",
+ "tagline_en": "In the 90 days before each national election, did ministries award more contracts than in the same calendar window in non-election years?",
+ "color": "#0b7285",
+ "hashtags": [
+  "選挙",
+  "公共調達",
+  "予算"
+ ],
+ "langs": [
+  "ja",
+  "en",
+  "zh",
+  "ko",
+  "es"
+ ],
+ "search": {
+  "placeholder": "府省名で検索",
+  "placeholder_en": "Search"
+ },
+ "about": {
+  "what": "調達ポータルの落札実績オープンデータ（国の府省等）を落札決定日で並べ、衆議院・参議院の選挙の投票日前90日間の落札額・件数を、選挙の前後半年に選挙がない年の同じ日付の期間と比べます。",
+  "method": "選挙前倍率＝（選挙前90日の落札額）÷（比較年の同じ日付の90日間の落札額の平均）。比較年は、その期間の前後180日に国政選挙がない年。",
+  "notes": [
+   "年度末や補正予算の時期と重なると、選挙と関係なく契約が増えます。比較は同じ日付どうしで行っていますが、補正予算の有無の影響は残ります。",
+   "落札決定日は契約の決定日で、工事などの実施時期とは異なります。",
+   "数字は相関であり、選挙目当ての発注を意味しません。"
+  ]
+ },
+ "contact": "arai-sarai-data@proton.me",
+ "title_zh": "只在选举前增加的国家合同",
+ "tagline_zh": "国政选举投票日前90天，各省厅的中标合同是否比无选举年份同期更多？",
+ "short_zh": "只在选举前增加的国家合同",
+ "title_ko": "선거 전에만 늘어나는 나라 계약",
+ "tagline_ko": "국정 선거 투표일 전 90일 동안 각 부처의 낙찰 계약이 선거 없는 해 같은 시기보다 늘었는지 측정했습니다.",
+ "short_ko": "선거 전에만 늘어나는 나라 계약",
+ "title_es": "Contratos públicos que crecen antes de las elecciones",
+ "tagline_es": "¿Adjudicaron los ministerios más contratos en los 90 días previos a cada elección que en años sin elecciones?",
+ "short_es": "Contratos públicos que crecen antes de las elecciones"
+}
