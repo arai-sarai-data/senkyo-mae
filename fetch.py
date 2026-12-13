@@ -55,8 +55,9 @@ def run():
         return a / ya, c / yc, a
 
     def quiet(end):
+        """比較に使う期間が、それ自体『選挙の前90日』や選挙直後30日に重ならないこと。"""
         start = end - dt.timedelta(days=DAYS)
-        return all(abs((e - start).days) > 180 and abs((e - end).days) > 180 for e in edays)
+        return all(not (start - dt.timedelta(days=30) <= e <= end + dt.timedelta(days=DAYS)) for e in edays)
 
     grps = sorted(df["grp"].dropna().unique())
     erows, mrows = [], defaultdict(lambda: {"pre": 0.0, "base": 0.0, "n": 0})
@@ -97,7 +98,7 @@ def run():
     erows.sort(key=lambda r: -(r["ratio"] or 0))
     per = "%s〜%s" % (lo.isoformat(), hi.isoformat())
     meth = ("調達ポータルの落札実績（%s）を落札決定日で数え、各国政選挙の投票日前%d日間の落札額を、"
-            "選挙のない年（前後3年のうち、その期間の前後180日に国政選挙がない年）の同じ日付の%d日間の平均と比べました。年々の件数の増え方の違いを打ち消すため、どちらも『その90日を含む1年間の落札額に占める割合』で比べています。" % (per, DAYS, DAYS))
+            "前後3年の同じ日付の期間のうち、その期間が別の選挙の前90日・選挙後30日に重ならないものの%d日間の平均と比べました。年々の件数の増え方の違いを打ち消すため、どちらも『その90日を含む1年間の落札額に占める割合』で比べています。" % (per, DAYS, DAYS))
     meth_en = "Awards (p-portal, %s) in the %d days before each national election vs. the average of the same calendar window in years without an election." % (per, DAYS)
     src = [{"name": "落札実績オープンデータ", "org": "調達ポータル（デジタル庁）", "url": pportal.PAGE, "license": "政府標準利用規約（第2.0版）"}]
     R = [{"id": "election", "tab": "選挙ごと", "tab_en": "By election", "title": "選挙前90日の落札額は、ふだんの何倍か", "title_en": "Pre-election awards vs normal years",
